@@ -11,7 +11,9 @@
 		<!--slider revolution-->
 		<link rel="stylesheet" type="text/css" href="rs-plugin/css/settings.css" media="screen" />
 		<!--style-->
-		<link href='//fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,600,700,800&amp;subset=latin,latin-ext' rel='stylesheet' type='text/css'>
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href='//fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,600,700,800&amp;subset=latin,latin-ext&amp;display=swap' rel='stylesheet' type='text/css'>
 		<link rel="stylesheet" type="text/css" href="style/reset.css">
 		<link rel="stylesheet" type="text/css" href="style/superfish.css">
 		<link rel="stylesheet" type="text/css" href="style/prettyPhoto.css">
@@ -24,6 +26,7 @@
 		<link rel="stylesheet" type="text/css" href="fonts/streamline-small/style.css">
 		<link rel="stylesheet" type="text/css" href="fonts/template/styles.css">
 		<link rel="stylesheet" type="text/css" href="fonts/social/styles.css">
+		<link rel="preload" as="image" href="images/slider/image_01.webp" fetchpriority="high">
 		<link rel="shortcut icon" href="images/favicon.ico">
 	</head>
 	<body>
@@ -607,7 +610,7 @@
 						<!-- SLIDE 1 -->
 						<li data-transition="fade" data-masterspeed="500" data-slotamount="1" data-delay="6000">
 							<!-- MAIN IMAGE -->
-							<img src="images/slider/image_01.jpg" alt="slidebg1" data-bgfit="cover">
+							<img src="images/slider/image_01.webp" alt="slidebg1" data-bgfit="cover">
 							<!-- LAYERS -->
 							<!-- LAYER 01 -->
 							<div class="tp-caption"
@@ -664,7 +667,7 @@
 						<!-- SLIDE 2 -->
 						<li data-transition="fade" data-masterspeed="500" data-slotamount="1" data-delay="6000">
 							<!-- MAIN IMAGE -->
-							<img src="images/slider/image_02.jpg" alt="slidebg2" data-bgfit="cover">
+							<img src="images/slider/image_02.webp" alt="slidebg2" data-bgfit="cover">
 							<!-- LAYERS -->
 							<!-- LAYER 01 -->
 							<div class="tp-caption customin customout"
@@ -726,7 +729,7 @@
 						<!-- SLIDE 3 -->
 						<li data-transition="fade" data-masterspeed="500" data-slotamount="1" data-delay="6000">
 							<!-- MAIN IMAGE -->
-							<img src="images/slider/image_03.jpg" alt="slidebg3" data-bgfit="cover">
+							<img src="images/slider/image_03.webp" alt="slidebg3" data-bgfit="cover">
 							<!-- LAYERS -->
 							<!-- LAYER 01 -->
 							<div class="tp-caption customin customout"
@@ -852,7 +855,7 @@
 					<div class="row full-width gray flex-box page-margin-top-section">
 						<div class="column column-1-2 background-1">
 							<a class="flex-hide" href="service_engine_diagnostics.html" title="Tiling and Painting">
-								<img src="images/samples/960x680/image_01.jpg" alt="">
+								<img src="images/samples/960x680/image_01.webp" width="960" height="680" decoding="async" alt="">
 							</a>
 						</div>
 						<div class="column column-1-2 padding-bottom-66">
@@ -901,19 +904,19 @@
 							<ul class="services-list clearfix page-margin-top">
 								<li>
 									<a href="service_engine_diagnostics.html" title="Engine Diagnostics">
-										<img src="images/samples/390x260/image_01.jpg" alt="">
+										<img src="images/samples/390x260/image_01.webp" width="390" height="260" decoding="async" alt="">
 									</a>
 									<h4 class="box-header"><a href="service_engine_diagnostics.html" title="Engine Diagnostics">ENGINE DIAGNOSTICS<span class="template-arrow-menu"></span></a></h4>
 								</li>
 								<li>
 									<a href="service_lube_oil_filters.html" title="Lube, Oil and Filters">
-										<img src="images/samples/390x260/image_02.jpg" alt="">
+										<img src="images/samples/390x260/image_02.webp" width="390" height="260" decoding="async" alt="">
 									</a>
 									<h4 class="box-header"><a href="service_lube_oil_filters.html" title="Lube, Oil and Filters">LUBE, OIL AND FILTERS<span class="template-arrow-menu"></span></a></h4>
 								</li>
 								<li>
 									<a href="service_belts_hoses.html" title="Belts and Hoses">
-										<img src="images/samples/390x260/image_03.jpg" alt="">
+										<img src="images/samples/390x260/image_03.webp" width="390" height="260" decoding="async" alt="">
 									</a>
 									<h4 class="box-header"><a href="service_belts_hoses.html" title="Belts and Hoses">BELTS AND HOSES<span class="template-arrow-menu"></span></a></h4>
 								</li>
@@ -1006,7 +1009,7 @@
 						<ul class="galleries-list clearfix page-margin-top">
 							<li>
 								<a href="gallery_tire_change.html" title="Tire Change">
-									<img src="images/samples/480x320/image_07.jpg" alt="">
+									<img src="images/samples/480x320/image_07.webp" width="480" height="320" decoding="async" alt="">
 								</a>
 								<div class="view align-center">
 									<div class="vertical-align-table">
@@ -1019,7 +1022,7 @@
 							</li>
 							<li>
 								<a href="gallery_oil_change.html" title="Oil Change">
-									<img src="images/samples/480x320/image_02.jpg" alt="">
+									<img src="images/samples/480x320/image_02.webp" width="480" height="320" decoding="async" alt="">
 								</a>
 								<div class="view align-center">
 									<div class="vertical-align-table">
@@ -1032,7 +1035,7 @@
 							</li>
 							<li>
 								<a href="gallery_belts_hoses.html" title="Our Facility">
-									<img src="images/samples/480x320/image_08.jpg" alt="">
+									<img src="images/samples/480x320/image_08.webp" width="480" height="320" decoding="async" alt="">
 								</a>
 								<div class="view align-center">
 									<div class="vertical-align-table">
@@ -1045,7 +1048,7 @@
 							</li>
 							<li>
 								<a href="gallery_brake_repair.html" title="Brakes Repair">
-									<img src="images/samples/480x320/image_05.jpg" alt="">
+									<img src="images/samples/480x320/image_05.webp" width="480" height="320" decoding="async" alt="">
 								</a>
 								<div class="view align-center">
 									<div class="vertical-align-table">

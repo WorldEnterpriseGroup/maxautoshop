@@ -1,4 +1,5 @@
 @font-face {
+	font-display: swap;
 	font-family: 'streamline-small-cs';
 	src:url('fonts/streamline-small-cs.eot');
 	src:url('fonts/streamline-small-cs.eot?#iefix') format('embedded-opentype'),
