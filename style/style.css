@@ -786,23 +786,23 @@ ul.sf-menu li li:first-child li:first-child:hover ul, ul.sf-menu li li:first-chi
 /* --- body styles --- */
 body.image-1
 {
-	background: url("../images/backgrounds/images/image_1.jpg") fixed no-repeat center 0;
+	background: url("../images/backgrounds/images/image_1.webp") fixed no-repeat center 0;
 }
 body.image-2
 {
-	background: url("../images/backgrounds/images/image_2.jpg") fixed no-repeat center 0;
+	background: url("../images/backgrounds/images/image_2.webp") fixed no-repeat center 0;
 }
 body.image-3
 {
-	background: url("../images/backgrounds/images/image_3.jpg") fixed no-repeat center 0;
+	background: url("../images/backgrounds/images/image_3.webp") fixed no-repeat center 0;
 }
 body.image-4
 {
-	background: url("../images/backgrounds/images/image_4.jpg") fixed no-repeat center 0;
+	background: url("../images/backgrounds/images/image_4.webp") fixed no-repeat center 0;
 }
 body.image-5
 {
-	background: url("../images/backgrounds/images/image_5.jpg") fixed no-repeat center 0;
+	background: url("../images/backgrounds/images/image_5.webp") fixed no-repeat center 0;
 }
 body.pattern-1
 {
@@ -1921,18 +1921,18 @@ body .type-small .testimonials-list .ornament.empty-circle::before
 /* --- backgrounds --- */
 .background-1
 {
-	background-image: url('../images/samples/960x680/image_01.jpg');
+	background-image: url('../images/samples/960x680/image_01.webp');
 	background-size: cover;
 	background-position: center;
 }
 /* --- parallax --- */
 .parallax-1
 {
-	background-image: url('../images/samples/1920x1200/image_01.jpg');
+	background-image: url('../images/samples/1920x1200/image_01.webp');
 }
 .parallax-2
 {
-	background-image: url('../images/samples/1920x1200/image_02.jpg');
+	background-image: url('../images/samples/1920x1200/image_02.webp');
 }
 .parallax,
 .parallax h2,
@@ -3766,6 +3766,9 @@ div.pp_default .pp_close:hover
 	position: relative;
 	padding: 0;
 	overflow: hidden !important;
+	/* reserve the slider box (grid 1170x600, scales with width, max 600px) so content below does not jump when the slider initialises */
+	aspect-ratio: 1170 / 600;
+	max-height: 600px;
 }
 .revolution-slider
 {
@@ -3960,3 +3963,6 @@ body.lock-position
 	width: 100%;
 	height: 100%;
 }
+
+/* width/height attributes only reserve the aspect ratio; display height stays automatic */
+:where(img[width][height]) { height: auto; }
