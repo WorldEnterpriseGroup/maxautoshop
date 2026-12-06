@@ -1,15 +1,16 @@
 # maxautoshop
 _Last verified: 2026-12-06._
 
-maxautoshop is the repository for the auto-shop product; its README labels the project `mechanic`.
+maxautoshop is a static auto-service site; its README labels the project `mechanic`, and its live pages and assets are on `gh-pages`.
 Product: maxautoshop; unit: WorldEnterpriseGroup, WEG portfolio.
 
 ## Build, test, run, ship
-- No build, test, or run command is declared.
-- No `.gitlab-ci.yml`; no pipeline in this repo yet.
+- The static site has no build or test command; `index.html` is its entry page on `gh-pages`.
+- CI on `gh-pages` runs `check:local-refs`, which calls `scripts/check-new-missing-refs.sh`; it checks local references and does not build.
+- GitHub Pages publishes from `gh-pages`; the pipeline does not deploy the site.
 
 ## Layout and traps
-- The default branch contains only README.md and LICENSE, with no application source or deployment files.
-- No Argo CD target or deploy path is documented here.
+- Default branch `master` contains only README.md and LICENSE; the site, CI config, and separate `CLAUDE.md` are on `gh-pages`.
+- The default branch is a metadata stub, not the website source.
 
 See fleet standards at `~/.claude/CLAUDE.md` and ownership at `hypervoid/hyperharness/src/hyperharness/prompts/ownership.md`.
