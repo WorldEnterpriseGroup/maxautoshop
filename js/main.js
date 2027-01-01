@@ -11,11 +11,6 @@ window.odometerOptions = {
 var map = null;
 var marker = null;
 var menu_position = null;
-function gm_authFailure() 
-{
-	if($("#map").length)
-		alert('Please define Google Maps API Key.\nReplace YOUR_API_KEY with the key generated on https://developers.google.com/maps/documentation/javascript/get-api-key\nin below line before the </body> closing tag <script type="text/javascript" src="//maps.google.com/maps/api/js?key=YOUR_API_KEY"></script>');
-}
 jQuery(document).ready(function($){
 	//preloader
 	var preloader = function()
@@ -832,12 +827,6 @@ jQuery(document).ready(function($){
 		if(typeof(offset)!="undefined")
 			$("html, body").animate({scrollTop: offset.top-90}, 400);
 	});
-	$(".scroll-to-comment-form").on("click", function(event){
-		event.preventDefault();
-		var offset = $("#comment-form").offset();
-		if(typeof(offset)!="undefined")
-			$("html, body").animate({scrollTop: offset.top-90}, 400);
-	});
 	//hashchange
 	$(window).on("hashchange", function(event){
 		var hashSplit = $.param.fragment().split("-");
@@ -888,28 +877,6 @@ jQuery(document).ready(function($){
 	  event.preventDefault();
 	});
 	
-	if($("#map").length)
-	{
-		//google map
-		var coordinate = new google.maps.LatLng(51.112265,17.033787);
-		var mapOptions = {
-			zoom: 16,
-			center: coordinate,
-			mapTypeId: google.maps.MapTypeId.ROADMAP,
-			streetViewControl: false,
-			mapTypeControl: false,
-			scrollwheel: parseInt($("#map").data("scroll-wheel"), 10),
-			draggable: parseInt($("#map").data("draggable"), 10),
-			styles: [ { "featureType": "water", "elementType": "geometry", "stylers": [ { "color": "#8ccaf1" } ] },{ "featureType": "poi", "stylers": [ { "visibility": "off" } ] },{ "featureType": "transit", "stylers": [ { "visibility": "off" } ] },{ "featureType": "water", "elementType": "labels", "stylers": [ { "color": "#ffffff" }, { "visibility": "simplified" } ] } ]
-		};
-		
-		map = new google.maps.Map(document.getElementById("map"),mapOptions);
-		marker = new google.maps.Marker({
-			position: new google.maps.LatLng(51.112265,17.033787),
-			map: map,
-			icon: new google.maps.MarkerImage("images/map_pointer.png", new google.maps.Size(38, 48), null, new google.maps.Point(18, 48))
-		});
-	}
 	
 	//window resize
 	function windowResize()
@@ -1022,20 +989,6 @@ jQuery(document).ready(function($){
 	//hint
 	$(".comment-form input[type='text'], .contact-form input[type='text']:not('.cost-slider-datepicker'), .comment-form textarea, .contact-form textarea, .search input[type='text'], .search-form input[type='text'], .cost-calculator-container input[placeholder]:not('.cost-slider-datepicker')").hint();
 	
-	//reply scroll
-	$(".comment-details .more").on("click", function(event){
-		event.preventDefault();
-		var offset = $("#comment-form").offset();
-		$("html, body").animate({scrollTop: offset.top-90}, 400);
-		$("#cancel-comment").css('display', 'inline');
-	});
-	
-	//cancel comment button
-	$("#cancel-comment").on("click", function(event){
-		event.preventDefault();
-		$(this).css('display', 'none');
-	});
-	
 	//fancybox
 	$(".prettyPhoto, [rel^='prettyPhoto']").prettyPhoto({
 		show_title: false,
@@ -1046,142 +999,6 @@ jQuery(document).ready(function($){
 	$("[rel^='prettyPhoto']").prettyPhoto();
 	
 	
-	$(".submit-comment-form").on("click", function(event){
-		event.preventDefault();
-		$("#comment-form").submit();
-	});
-	
-	//contact form
-	if($(".contact-form").length)
-	{
-		$(".contact-form").each(function(){
-			$(this)[0].reset();
-			$(this).find("input[type='hidden']").each(function(){
-				if(typeof($(this).data("default"))!="undefined")
-					$(this).val($(this).data("default"));
-			});
-			$(this).find(".cost-calculator-price").costCalculator("calculate");
-		});
-		$(".submit-contact-form").on("click", function(event){
-			event.preventDefault();
-			$("#contact-form").submit();
-		});
-	}
-	$(".contact-form").submit(function(event){
-		event.preventDefault();
-		var data = $(this).serializeArray();
-		var self = $(this);
-		//if($(this).find(".total-cost").length)
-		//	data.push({name: 'total-cost', value: $(this).find(".total-cost").val()});
-		self.find(".block").block({
-			message: false,
-			overlayCSS: {
-				opacity:'0.3',
-				"backgroundColor": "#FFF"
-			}
-		});
-		
-		$.ajax({
-			url: self.attr("action"),
-			data: data,
-			type: "post",
-			dataType: "json",
-			success: function(json){
-				self.find(".submit-contact-form, [name='submit'], [name='name'], [name='email'], [name='message']").qtip('destroy');
-				if(typeof(json.isOk)!="undefined" && json.isOk)
-				{
-					if(typeof(json.submit_message)!="undefined" && json.submit_message!="")
-					{
-						self.find(".submit-contact-form").qtip(
-						{
-							style: {
-								classes: 'ui-tooltip-success'
-							},
-							content: { 
-								text: json.submit_message 
-							},
-							position: { 
-								my: "right center",
-								at: "left center" 
-							}
-						}).qtip('show');
-						self[0].reset();
-						self.find(".cost-slider-input").trigger("change");
-						self.find(".cost-dropdown").selectmenu("refresh");
-						self.find("input[type='text'], textarea").trigger("focus").trigger("blur");
-					}
-				}
-				else
-				{
-					if(typeof(json.submit_message)!="undefined" && json.submit_message!="")
-					{
-						self.find(".submit-contact-form").qtip(
-						{
-							style: {
-								classes: 'ui-tooltip-error'
-							},
-							content: { 
-								text: json.submit_message 
-							},
-							position: { 
-								my: "right center",
-								at: "left center" 
-							}
-						}).qtip('show');
-					}
-					if(typeof(json.error_name)!="undefined" && json.error_name!="")
-					{
-						self.find("[name='name']").qtip(
-						{
-							style: {
-								classes: 'ui-tooltip-error'
-							},
-							content: { 
-								text: json.error_name 
-							},
-							position: { 
-								my: "bottom center",
-								at: "top center" 
-							}
-						}).qtip('show');
-					}
-					if(typeof(json.error_email)!="undefined" && json.error_email!="")
-					{
-						self.find("[name='email']").qtip(
-						{
-							style: {
-								classes: 'ui-tooltip-error'
-							},
-							content: { 
-								text: json.error_email 
-							},
-							position: { 
-								my: "bottom center",
-								at: "top center" 
-							}
-						}).qtip('show');
-					}
-					if(typeof(json.error_message)!="undefined" && json.error_message!="")
-					{
-						self.find("[name='message']").qtip(
-						{
-							style: {
-								classes: 'ui-tooltip-error'
-							},
-							content: { 
-								text: json.error_message 
-							},
-							position: { 
-								my: "bottom center",
-								at: "top center" 
-							}
-						}).qtip('show');
-					}
-				}
-				self.find(".block").unblock();
-			}
-		});
-	});
 
 	if($(".header-container").hasClass("sticky"))
 		menu_position = $(".header-container").offset().top;
