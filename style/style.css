@@ -2463,7 +2463,8 @@ span.number.sign
 	margin-top: 0;
 	outline: none;
 }
-.contact-form  .more.display-block
+.contact-form  .more.display-block,
+.more.display-block
 {
 	display: block;
 }
